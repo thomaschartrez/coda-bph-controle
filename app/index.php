@@ -16,14 +16,24 @@ function affichageAlumettes(int $nbAlumettes): string {
 }
 
 
-function tiragePhp() : int{
-    return rand(1,3);
+function tiragePhp(int $allumettesRestantes) : int{
+    if ($allumettesRestantes % 4 === 0)
+        return rand(1,3);
+    if ($allumettesRestantes % 4 === 1)
+        return 1;
+    if ($allumettesRestantes % 4 === 2)
+        return 2;
+    if ($allumettesRestantes % 4 === 3)
+        return 3;
+
 }
 $tirPhp = "";
 $defaite = "";
 
 $nbAlumettesRetire = (int) htmlspecialchars($_POST["nbalumette"] ?? 0);
 $nbAlumettesRestantes = (int) htmlspecialchars($_POST["restant"] ?? 21);
+if ($nbAlumettesRetire === 0)
+        $defaite = "vous devez jouer quelquechoses";
 if( (int) htmlspecialchars($_POST["reset"] ?? 0) !== 0){
     $nbAlumettesRestantes =21;
     $nbAlumettesRetire = 0;
@@ -37,7 +47,7 @@ if ($nbAlumettesRetire > 0 && $nbAlumettesRetire < 4) {
         $nbAlumettesRestantes = 21;
     }
     if ($nbAlumettesRestantes != 21){
-        $tirPhp = tiragePhp();
+        $tirPhp = tiragePhp($nbAlumettesRestantes);
         $nbAlumettesRestantes -= $tirPhp;
         $tirPhp = "php a tirer : $tirPhp";
         if ($nbAlumettesRestantes < 1) {
