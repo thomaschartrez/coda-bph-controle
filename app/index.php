@@ -16,15 +16,19 @@ function affichageAlumettes(int $nbAlumettes): string {
 }
 
 
+/**
+ *  c
+ * @param int $allumettesRestantes
+ * @return int
+ */
 function tiragePhp(int $allumettesRestantes) : int{
-    if ($allumettesRestantes % 4 === 0)
-        return rand(1,3);
     if ($allumettesRestantes % 4 === 1)
         return 1;
     if ($allumettesRestantes % 4 === 2)
         return 2;
     if ($allumettesRestantes % 4 === 3)
         return 3;
+    return rand(1,3);
 
 }
 $tirPhp = "";
@@ -74,7 +78,7 @@ $html = <<<HTML
             <option value="2">2</option>
             <option value="3">3</option>
         </select>
-        <select name="restant" >
+        <select hidden name="restant" >
             <option value="$nbAlumettesRestantes"></option>
         </select>
         <button type="sumbit" name="sub">send</button>
