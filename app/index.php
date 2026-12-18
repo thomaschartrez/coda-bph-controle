@@ -19,29 +19,37 @@ function affichageAlumettes(int $nbAlumettes): string {
 function tiragePhp() : int{
     return rand(1,3);
 }
+$tirPhp = "";
+$defaite = "";
 
 $nbAlumettesRetire = (int) htmlspecialchars($_POST["nbalumette"] ?? 0);
 $nbAlumettesRestantes = (int) htmlspecialchars($_POST["restant"] ?? 21);
-if ($nbAlumettesRetire !== 0) {
+if( (int) htmlspecialchars($_POST["reset"] ?? 0) !== 0){
+    $nbAlumettesRestantes =21;
+    $nbAlumettesRetire = 0;
+}
+if ($nbAlumettesRetire > 0 && $nbAlumettesRetire < 4) {
     $nbAlumettesRestantes -= $nbAlumettesRetire;
-}
-$defaite = "";
-if ($nbAlumettesRestantes < 1) {
-    $defaite = "<p> vous avez perdu, vous avez retirer trop d alumettes</p>";
-    $nbAlumettesRestantes = 21;
-}
-if ($nbAlumettesRestantes != 21){
-    $tirPhp = tiragePhp();
-    $nbAlumettesRestantes -= $tirPhp;
-    $tirPhp = "php a tirer : $tirPhp";
+
+    $defaite = "";
     if ($nbAlumettesRestantes < 1) {
-        $defaite = "<p> PHP a retirer trop d alumettes vous avez gagnez</p>";
+        $defaite = "<p> vous avez perdu, vous avez retirer trop d alumettes</p>";
         $nbAlumettesRestantes = 21;
     }
+    if ($nbAlumettesRestantes != 21){
+        $tirPhp = tiragePhp();
+        $nbAlumettesRestantes -= $tirPhp;
+        $tirPhp = "php a tirer : $tirPhp";
+        if ($nbAlumettesRestantes < 1) {
+            $defaite = "<p> PHP a retirer trop d alumettes vous avez gagnez</p>";
+            $nbAlumettesRestantes = 21;
+        }
+    }
+    else{
+        $tirPhp = "";
+    }
 }
-else{
-    $tirPhp = "";
-}
+
 
 
 $alumettes = affichageAlumettes($nbAlumettesRestantes);
@@ -60,6 +68,7 @@ $html = <<<HTML
             <option value="$nbAlumettesRestantes"></option>
         </select>
         <button type="sumbit" name="sub">send</button>
+        <button name="reset" value="1">reset</button>
     </form>
     $tirPhp
     $defaite
