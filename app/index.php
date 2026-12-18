@@ -16,21 +16,36 @@ function affichageAlumettes(int $nbAlumettes): string {
 }
 
 
+function tiragePhp() : int{
+    return rand(1,3);
+}
+
 $nbAlumettesRetire = (int) htmlspecialchars($_POST["nbalumette"] ?? 0);
 $nbAlumettesRestantes = (int) htmlspecialchars($_POST["restant"] ?? 21);
 if ($nbAlumettesRetire !== 0) {
     $nbAlumettesRestantes -= $nbAlumettesRetire;
 }
-$defaite ="";
-if ($nbAlumettesRestantes <= 0) {
+$defaite = "";
+if ($nbAlumettesRestantes < 1) {
     $defaite = "<p> vous avez perdu, vous avez retirer trop d alumettes</p>";
     $nbAlumettesRestantes = 21;
 }
-$page = new HTMLPage('Le jeu des allumettes');
+if ($nbAlumettesRestantes != 21){
+    $tirPhp = tiragePhp();
+    $nbAlumettesRestantes -= $tirPhp;
+    $tirPhp = "php a tirer : $tirPhp";
+    if ($nbAlumettesRestantes < 1) {
+        $defaite = "<p> PHP a retirer trop d alumettes vous avez gagnez</p>";
+        $nbAlumettesRestantes = 21;
+    }
+}
+else{
+    $tirPhp = "";
+}
+
 
 $alumettes = affichageAlumettes($nbAlumettesRestantes);
 
-$queries = 
 
 $html = <<<HTML
     $alumettes;
@@ -46,8 +61,11 @@ $html = <<<HTML
         </select>
         <button type="sumbit" name="sub">send</button>
     </form>
-    $defaite;
+    $tirPhp
+    $defaite
 HTML;
 
+
+$page = new HTMLPage('Le jeu des allumettes');
 echo $page->addContent($html)->render();
 
