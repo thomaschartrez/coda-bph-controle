@@ -5,7 +5,11 @@ require_once 'inc/page.inc.php';
 // À vous de jouer : le jeu se construit ici.
 
 
-
+/**
+ * Summary of affichageAlumettes permet d afficher les allumettes
+ * @param int $nbAlumettes nombre d allumettes a afficher
+ * @return string alumettes en html
+ */
 function affichageAlumettes(int $nbAlumettes): string {
     $text = "";
     for ($i = 0; $i < $nbAlumettes; $i++) {
@@ -17,9 +21,9 @@ function affichageAlumettes(int $nbAlumettes): string {
 
 
 /**
- *  c
- * @param int $allumettesRestantes
- * @return int
+ *  cette fonction permet a php de determiner le nombre d alumettes a tirer le plus interessant
+ * @param int $allumettesRestantes allumettes restantes a tirer
+ * @return int nombre d allumettes retirer par php
  */
 function tiragePhp(int $allumettesRestantes) : int{
     if ($allumettesRestantes % 4 === 1)
@@ -37,7 +41,7 @@ $defaite = "";
 $nbAlumettesRetire = (int) htmlspecialchars($_POST["nbalumette"] ?? 0);
 $nbAlumettesRestantes = (int) htmlspecialchars($_POST["restant"] ?? 21);
 if ($nbAlumettesRetire === 0)
-        $defaite = "vous devez jouer quelquechoses";
+        $defaite = "vous devez jouer quelquechoses  vous pouvez aussi appuyez sur reset pour recommencez";
 if( (int) htmlspecialchars($_POST["reset"] ?? 0) !== 0){
     $nbAlumettesRestantes =21;
     $nbAlumettesRetire = 0;
